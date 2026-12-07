@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased selection:bg-farm-100 selection:text-farm-900 transition-colors duration-300;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .dark body {
+    @apply bg-[#07130C] text-slate-100 selection:bg-emerald-900 selection:text-emerald-100;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full hover:bg-slate-400;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-emerald-950/80 rounded-full hover:bg-emerald-900;
+  }
+}
+
+@layer components {
+  /* 3D Glassmorphism Cards */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow: 0 10px 30px -5px rgba(18, 61, 42, 0.08), 0 0 0 1px rgba(18, 61, 42, 0.04);
+  }
+
+  .dark .glass-card {
+    background: rgba(13, 29, 21, 0.82);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 35px -5px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(183, 219, 120, 0.08);
+  }
+
+  .glass-card-dark {
+    background: rgba(18, 61, 42, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(183, 219, 120, 0.2);
+    box-shadow: 0 20px 40px -10px rgba(11, 31, 21, 0.4);
+  }
+
+  .glass-card-cream {
+    background: rgba(247, 245, 235, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(198, 167, 106, 0.25);
+    box-shadow: 0 8px 25px -5px rgba(18, 61, 42, 0.06);
+  }
+
+  .dark .glass-card-cream {
+    background: rgba(19, 41, 30, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(198, 167, 106, 0.22);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+  }
+
+  /* 3D Tilt & Elevation */
+  .card-3d-hover {
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-style: preserve-3d;
+  }
+  .card-3d-hover:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 20px 35px -8px rgba(18, 61, 42, 0.16), 0 0 20px rgba(120, 184, 90, 0.12);
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  /* Glowing AgriTech Gradient Buttons */
+  .btn-agri-primary {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, #1E6B45 0%, #123D2A 100%);
+    box-shadow: 0 4px 15px rgba(30, 107, 69, 0.3);
+  }
+  .btn-agri-primary:hover {
+    background: linear-gradient(135deg, #278556 0%, #174e36 100%);
+    box-shadow: 0 6px 22px rgba(30, 107, 69, 0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-agri-lime {
+    @apply relative inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-[#18271F] transition-all duration-300;
+    background: linear-gradient(135deg, #B7DB78 0%, #78B85A 100%);
+    box-shadow: 0 4px 15px rgba(183, 219, 120, 0.35);
+  }
+  .btn-agri-lime:hover {
+    background: linear-gradient(135deg, #c7e68e 0%, #87c768 100%);
+    box-shadow: 0 6px 22px rgba(183, 219, 120, 0.55);
+    transform: translateY(-1px);
+  }
+
+  /* Laser AI Scanner line */
+  .scanner-beam {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #B7DB78 20%, #78B85A 50%, #B7DB78 80%, transparent 100%);
+    box-shadow: 0 0 12px #B7DB78, 0 0 24px #78B85A;
+  }
+
+  /* Badges */
+  .badge-good {
+    @apply bg-emerald-50 text-emerald-800 border border-emerald-300/60 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .badge-acceptable {
+    @apply bg-blue-50 text-blue-800 border border-blue-300/60 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .badge-poor {
+    @apply bg-amber-50 text-amber-800 border border-amber-300/60 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .badge-spoiled {
+    @apply bg-rose-50 text-rose-800 border border-rose-300/60 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+  .badge-inconclusive {
+    @apply bg-purple-50 text-purple-800 border border-purple-300/60 text-xs font-semibold px-2.5 py-1 rounded-full;
+  }
+
+  /* Dark mode badges */
+  .dark .badge-good {
+    @apply bg-emerald-950/80 text-emerald-300 border-emerald-700/60;
+  }
+  .dark .badge-acceptable {
+    @apply bg-blue-950/80 text-blue-300 border-blue-700/60;
+  }
+  .dark .badge-poor {
+    @apply bg-amber-950/80 text-amber-300 border-amber-700/60;
+  }
+  .dark .badge-spoiled {
+    @apply bg-rose-950/80 text-rose-300 border-rose-700/60;
+  }
+  .dark .badge-inconclusive {
+    @apply bg-purple-950/80 text-purple-300 border-purple-700/60;
+  }
+}
+
+/* Global Dark Mode Consistency Utilities */
+.dark .text-agri-dark {
+  color: #F1F5F9 !important;
+}
+.dark .text-agri-forest {
+  color: #A3E635 !important;
+}
+.dark .text-slate-700 {
+  color: #E2E8F0 !important;
+}
+.dark .text-slate-600 {
+  color: #CBD5E1 !important;
+}
+.dark .text-slate-500 {
+  color: #94A3B8 !important;
+}
+.dark .border-slate-100 {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.dark .border-slate-200 {
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+.dark .border-slate-300 {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+.dark .border-white {
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+.dark .bg-white {
+  background-color: rgba(13, 29, 21, 0.92) !important;
+}
+.dark .bg-slate-50 {
+  background-color: #07130C !important;
+}
+.dark .bg-slate-100 {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+.dark .bg-agri-cream {
+  background-color: rgba(24, 52, 38, 0.65) !important;
+  color: #D9F99D !important;
+  border-color: rgba(198, 167, 106, 0.25) !important;
+}
+.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+.dark select,
+.dark textarea {
+  background-color: rgba(9, 22, 16, 0.9) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(183, 219, 120, 0.2) !important;
+}
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #78B85A !important;
+  box-shadow: 0 0 0 2px rgba(120, 184, 90, 0.25) !important;
+}
+
