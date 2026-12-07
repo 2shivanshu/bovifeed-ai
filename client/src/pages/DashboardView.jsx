@@ -67,17 +67,31 @@ export const DashboardView = () => {
     }
   };
 
-  const stats = data?.stats || {
-    totalBatches: 0,
-    totalStockKg: 0,
-    totalAnimals: profile?.herdSize?.total ?? ((profile?.herdSize?.cows || 0) + (profile?.herdSize?.buffaloes || 0)),
-    cowsCount: profile?.herdSize?.cows || 0,
-    buffaloesCount: profile?.herdSize?.buffaloes || 0,
-    totalAssessments: 0,
-    goodPercent: 0,
-    spoiledPercent: 0,
-    expiringCount: 0,
-    unreadNotificationsCount: 0,
+  const registeredCows = Number(profile?.herdSize?.cows) || 0;
+  const registeredBuffaloes = Number(profile?.herdSize?.buffaloes) || 0;
+  const registeredTotal = profile?.herdSize?.total !== undefined
+    ? Number(profile.herdSize.total) || 0
+    : registeredCows + registeredBuffaloes;
+
+  const cowsCount = Math.max(Number(data?.stats?.cowsCount) || 0, registeredCows);
+  const buffaloesCount = Math.max(Number(data?.stats?.buffaloesCount) || 0, registeredBuffaloes);
+  const totalAnimals = Math.max(
+    Number(data?.stats?.totalAnimals) || 0,
+    registeredTotal,
+    cowsCount + buffaloesCount
+  );
+
+  const stats = {
+    totalBatches: data?.stats?.totalBatches ?? 0,
+    totalStockKg: data?.stats?.totalStockKg ?? 0,
+    totalAnimals,
+    cowsCount,
+    buffaloesCount,
+    totalAssessments: data?.stats?.totalAssessments ?? 0,
+    goodPercent: data?.stats?.goodPercent ?? 0,
+    spoiledPercent: data?.stats?.spoiledPercent ?? 0,
+    expiringCount: data?.stats?.expiringCount ?? 0,
+    unreadNotificationsCount: data?.stats?.unreadNotificationsCount ?? 0,
   };
 
   const charts = data?.charts || {
