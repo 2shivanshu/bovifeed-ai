@@ -225,17 +225,26 @@ const deleteAnimal = async (req, res, next) => {
   }
 };
 
-// Helper: sync herd count to farmer profile
+// Helper: sync herd count to farmer profile without overwriting larger registered totals
 const updateFarmerHerdCount = async (farmerId) => {
-  const animals = await AnimalProfile.find({ farmerId, active: true });
-  const cows = animals.filter((a) => a.species === 'cow').length;
-  const buffaloes = animals.filter((a) => a.species === 'buffalo').length;
-  const calves = animals.filter((a) => a.category === 'calf').length;
+  const [animals, existingProfile] = await Promise.all([
+    AnimalProfile.find({ farmerId, active: true }),
+    FarmerProfile.findOne({ userId: farmerId }),
+  ]);
+
+  const profiledCows = animals.filter((a) => a.species === 'cow').length;
+  const profiledBuffaloes = animals.filter((a) => a.species === 'buffalo').length;
+  const profiledCalves = animals.filter((a) => a.category === 'calf').length;
+
+  const cows = Math.max(existingProfile?.herdSize?.cows || 0, profiledCows);
+  const buffaloes = Math.max(existingProfile?.herdSize?.buffaloes || 0, profiledBuffaloes);
+  const calves = Math.max(existingProfile?.herdSize?.calves || 0, profiledCalves);
+  const total = Math.max(existingProfile?.herdSize?.total || 0, animals.length, cows + buffaloes);
 
   await FarmerProfile.findOneAndUpdate(
     { userId: farmerId },
     {
-      'herdSize.total': animals.length,
+      'herdSize.total': total,
       'herdSize.cows': cows,
       'herdSize.buffaloes': buffaloes,
       'herdSize.calves': calves,

@@ -70,9 +70,9 @@ export const DashboardView = () => {
   const stats = data?.stats || {
     totalBatches: 0,
     totalStockKg: 0,
-    totalAnimals: 0,
-    cowsCount: 0,
-    buffaloesCount: 0,
+    totalAnimals: profile?.herdSize?.total ?? ((profile?.herdSize?.cows || 0) + (profile?.herdSize?.buffaloes || 0)),
+    cowsCount: profile?.herdSize?.cows || 0,
+    buffaloesCount: profile?.herdSize?.buffaloes || 0,
     totalAssessments: 0,
     goodPercent: 0,
     spoiledPercent: 0,

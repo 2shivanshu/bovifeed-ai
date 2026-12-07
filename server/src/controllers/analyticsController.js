@@ -1,5 +1,6 @@
 const FeedBatch = require('../models/FeedBatch');
 const AnimalProfile = require('../models/AnimalProfile');
+const FarmerProfile = require('../models/FarmerProfile');
 const ImageAssessment = require('../models/ImageAssessment');
 const StorageAssessment = require('../models/StorageAssessment');
 const Notification = require('../models/Notification');
@@ -15,12 +16,14 @@ const getDashboardSummary = async (req, res, next) => {
     const [
       totalBatches,
       animals,
+      farmerProfile,
       assessments,
       storageAssessments,
       unreadNotificationsCount,
     ] = await Promise.all([
       FeedBatch.find({ farmerId }),
       AnimalProfile.find({ farmerId, active: true }),
+      FarmerProfile.findOne({ userId: farmerId }),
       ImageAssessment.find({ farmerId }).sort({ createdAt: -1 }),
       StorageAssessment.find({ farmerId }).sort({ createdAt: -1 }),
       Notification.countDocuments({ userId: farmerId, isRead: false }),
@@ -110,14 +113,29 @@ const getDashboardSummary = async (req, res, next) => {
     // Storage risk stats
     const latestStorage = storageAssessments[0] || null;
 
+    // Combine registered FarmerProfile herd counts with individually profiled AnimalProfile records
+    const profiledCows = animals.filter((a) => a.species === 'cow').length;
+    const profiledBuffaloes = animals.filter((a) => a.species === 'buffalo').length;
+    const registeredCows = farmerProfile?.herdSize?.cows || 0;
+    const registeredBuffaloes = farmerProfile?.herdSize?.buffaloes || 0;
+
+    const cowsCount = Math.max(profiledCows, registeredCows);
+    const buffaloesCount = Math.max(profiledBuffaloes, registeredBuffaloes);
+    const totalAnimals = Math.max(
+      animals.length,
+      farmerProfile?.herdSize?.total || 0,
+      cowsCount + buffaloesCount
+    );
+
     res.json({
       success: true,
       stats: {
         totalBatches: totalBatches.length,
         totalStockKg: Math.round(totalStockKg),
-        totalAnimals: animals.length,
-        cowsCount: animals.filter((a) => a.species === 'cow').length,
-        buffaloesCount: animals.filter((a) => a.species === 'buffalo').length,
+        totalAnimals,
+        cowsCount,
+        buffaloesCount,
+        profiledAnimalsCount: animals.length,
         totalAssessments,
         goodPercent,
         spoiledPercent,

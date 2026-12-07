@@ -166,8 +166,18 @@ const updateProfile = async (req, res, next) => {
       profile = new FarmerProfile({ userId: req.user._id });
     }
     if (farmName) profile.farmName = farmName;
-    if (location) profile.location = { ...profile.location, ...location };
-    if (herdSize) profile.herdSize = { ...profile.herdSize, ...herdSize };
+    if (location) {
+      const currentLocation = profile.location?.toObject ? profile.location.toObject() : (profile.location || {});
+      profile.location = { ...currentLocation, ...location };
+    }
+    if (herdSize) {
+      const currentHerd = profile.herdSize?.toObject ? profile.herdSize.toObject() : (profile.herdSize || {});
+      const cows = herdSize.cows !== undefined ? Number(herdSize.cows) : (currentHerd.cows || 0);
+      const buffaloes = herdSize.buffaloes !== undefined ? Number(herdSize.buffaloes) : (currentHerd.buffaloes || 0);
+      const calves = herdSize.calves !== undefined ? Number(herdSize.calves) : (currentHerd.calves || 0);
+      const total = herdSize.total !== undefined ? Number(herdSize.total) : cows + buffaloes;
+      profile.herdSize = { ...currentHerd, ...herdSize, cows, buffaloes, calves, total };
+    }
     await profile.save();
 
     res.json({

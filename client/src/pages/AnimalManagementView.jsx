@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 import {
   Users,
   Plus,
@@ -22,6 +23,7 @@ import Animal3DModel from '../components/3d/Animal3DModel';
 
 export const AnimalManagementView = () => {
   const { t } = useLanguage();
+  const { profile } = useAuth();
 
   const [animals, setAnimals] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -173,6 +175,45 @@ export const AnimalManagementView = () => {
 
       {/* 3D Articulated Cattle Rig & Breed Anatomy Inspector */}
       <Animal3DModel height="320px" interactive={true} showControls={true} />
+
+      {/* Registered Herd Summary (from Farmer Profile + Tagged Roster) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div className="glass-card p-4 rounded-2xl border border-white shadow-glass">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Registered Herd</span>
+          <div className="text-2xl font-black text-agri-dark mt-1">
+            {Math.max(
+              animals.length,
+              profile?.herdSize?.total ?? ((profile?.herdSize?.cows || 0) + (profile?.herdSize?.buffaloes || 0))
+            )}
+          </div>
+          <span className="text-[11px] text-slate-500 font-medium">Total farm animals</span>
+        </div>
+        <div className="glass-card p-4 rounded-2xl border border-white shadow-glass">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Dairy Cows</span>
+          <div className="text-2xl font-black text-emerald-700 mt-1">
+            {Math.max(
+              animals.filter((a) => a.species === 'cow').length,
+              profile?.herdSize?.cows || 0
+            )}
+          </div>
+          <span className="text-[11px] text-slate-500 font-medium">Registered in herd</span>
+        </div>
+        <div className="glass-card p-4 rounded-2xl border border-white shadow-glass">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Buffaloes</span>
+          <div className="text-2xl font-black text-amber-700 mt-1">
+            {Math.max(
+              animals.filter((a) => a.species === 'buffalo').length,
+              profile?.herdSize?.buffaloes || 0
+            )}
+          </div>
+          <span className="text-[11px] text-slate-500 font-medium">Registered in herd</span>
+        </div>
+        <div className="glass-card p-4 rounded-2xl border border-white shadow-glass">
+          <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tagged Profiles</span>
+          <div className="text-2xl font-black text-agri-primary mt-1">{animals.length}</div>
+          <span className="text-[11px] text-slate-500 font-medium">Individual ICAR profiles</span>
+        </div>
+      </div>
 
       {/* Filter / Search Bar */}
       <div className="glass-card p-4 rounded-2xl border border-white shadow-glass flex flex-col sm:flex-row items-center justify-between gap-3">

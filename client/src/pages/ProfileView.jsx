@@ -28,6 +28,8 @@ export const ProfileView = () => {
     state: profile?.location?.state || 'Punjab',
     district: profile?.location?.district || '',
     village: profile?.location?.village || '',
+    cows: profile?.herdSize?.cows ?? 0,
+    buffaloes: profile?.herdSize?.buffaloes ?? 0,
   });
 
   const [passwordData, setPasswordData] = useState({
@@ -52,12 +54,16 @@ export const ProfileView = () => {
         state: profile.location?.state || 'Punjab',
         district: profile.location?.district || '',
         village: profile.location?.village || '',
+        cows: profile.herdSize?.cows ?? 0,
+        buffaloes: profile.herdSize?.buffaloes ?? 0,
       });
     }
   }, [user, profile]);
 
   const handleProfileSubmit = async (e) => {
     e.preventDefault();
+    const cowsCount = Math.max(0, Number(formData.cows) || 0);
+    const buffaloesCount = Math.max(0, Number(formData.buffaloes) || 0);
     try {
       setSavingProfile(true);
       await updateProfileData({
@@ -69,6 +75,12 @@ export const ProfileView = () => {
           state: formData.state,
           district: formData.district,
           village: formData.village,
+        },
+        herdSize: {
+          cows: cowsCount,
+          buffaloes: buffaloesCount,
+          calves: profile?.herdSize?.calves || 0,
+          total: cowsCount + buffaloesCount,
         },
       });
       setLanguage(formData.language);
@@ -218,6 +230,28 @@ export const ProfileView = () => {
                   type="text"
                   value={formData.village}
                   onChange={(e) => setFormData({ ...formData, village: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs text-agri-dark font-medium shadow-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-agri-dark mb-1">Cows in Herd</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={formData.cows}
+                  onChange={(e) => setFormData({ ...formData, cows: e.target.value })}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs text-agri-dark font-medium shadow-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-agri-dark mb-1">Buffaloes in Herd</label>
+                <input
+                  type="number"
+                  min="0"
+                  value={formData.buffaloes}
+                  onChange={(e) => setFormData({ ...formData, buffaloes: e.target.value })}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs text-agri-dark font-medium shadow-xs"
                 />
               </div>
